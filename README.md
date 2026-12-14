@@ -1,14 +1,19 @@
 ﻿# esp32-lamp
 
-Arduino IDE code (November) for ESP32 3-channel lamp control.
+Arduino IDE sketch for ESP32: DHT11 temperature/humidity upload and LED control via Firebase Realtime Database.
 
 ## Features
-- 3 relay outputs (GPIO 26, 27, 14), active-low
-- Adafruit IO MQTT control
-- Local HTTP API (`/status`, `/lamp?ch=1&state=1`)
-- Bluetooth Serial commands (`1:1`, `ALL:0`, `STATUS`)
+- WiFi station connection with public DNS fallback (8.8.8.8 / 1.1.1.1)
+- NTP time sync via direct NTP IPs, with HTTP `Date` header fallback (for networks that block UDP 123)
+- Periodic DHT11 readings uploaded to Firebase RTDB (`/esiot-db/sensor/suhu`, `/esiot-db/sensor/kelembapan`)
+- LED control read from Firebase RTDB (`/esiot-db/kontrol/led`, `0` = OFF, `1` = ON)
+
+## Hardware
+- DHT11 data pin -> GPIO 4
+- LED -> GPIO 2
 
 ## Setup
-1. Open `sketch_nov20a.ino` in Arduino IDE.
-2. Set your WiFi credentials and Adafruit IO `aio_user` / `aio_key`.
-3. Select an ESP32 board and upload.
+1. Open `sketch_sep5a.ino` in Arduino IDE.
+2. Install the **Firebase ESP Client**, **DHT sensor library**, and **Adafruit Unified Sensor** libraries.
+3. Set your WiFi credentials and Firebase API key, database URL, and user credentials in the configuration section.
+4. Select an ESP32 board and upload.
